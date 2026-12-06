@@ -1,0 +1,7 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'profile' %}">←</a><h1>Delete Account</h1><span></span></div>
+<div class="box" style="border-color:#dc2626"><b style="color:#dc2626">⚠️ This cannot be undone.</b><p class="small">Your account, saved addresses, favorites, and order history will be permanently deleted.</p></div>
+{% if err %}<div class="error">{{ err }}</div>{% endif %}
+<form method="post">{% csrf_token %}<label>Enter your password to confirm</label><input type="password" name="password" required>
+<button class="btn" style="background:#dc2626" onclick="return confirm('Sigurado ka nga i-delete ang imong account?')">Delete My Account</button></form>
+<a class="btn o" href="{% url 'profile' %}">Cancel</a>{% endblock %}

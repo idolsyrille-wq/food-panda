@@ -1,0 +1,14 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="javascript:history.back()">←</a><h1>My Cart</h1><span></span></div>
+{% for l in lines %}<div class="line row"><div><b>{{ l.item.name }}</b><br><small>{{ l.item.restaurant.name }} · ₱{{ l.item.price }}</small></div>
+<div class="qty"><form method="post" action="{% url 'cart_update' l.item.pk 'dec' %}">{% csrf_token %}<button>−</button></form><b>{{ l.qty }}</b>
+<form method="post" action="{% url 'cart_update' l.item.pk 'inc' %}">{% csrf_token %}<button>+</button></form>
+<form method="post" action="{% url 'cart_update' l.item.pk 'del' %}">{% csrf_token %}<button>🗑</button></form></div></div>
+{% empty %}<p class="empty">Your cart is empty.<br><a class="link" href="{% url 'browse' %}">Browse food</a></p>{% endfor %}
+{% if lines %}<div class="box" style="margin-top:16px"><div class="row"><span>Subtotal</span><span>₱{{ sub }}</span></div><div class="row"><span>Delivery fee</span><span>₱{{ fee }}</span></div>{% if disc %}<div class="row"><span>Voucher {{ code }}</span><span>−₱{{ disc }}</span></div>{% endif %}
+<div class="row"><b>Total</b><b class="price">₱{{ total }}</b></div></div>
+{% if code %}<form method="post" action="{% url 'voucher_remove' %}">{% csrf_token %}<button class="btn o sm">Remove voucher {{ code }}</button></form>
+{% else %}<form method="post" action="{% url 'voucher_apply' %}" class="search" style="margin-top:12px">{% csrf_token %}<input name="code" placeholder="Voucher code"><button>Apply</button></form>{% endif %}
+<form method="post" action="{% url 'checkout' %}">{% csrf_token %}{% if addrs %}<label>Saved address</label><select onchange="var o=this.selectedOptions[0];this.form.address.value=o.dataset.a||this.form.address.value;this.form.phone.value=o.dataset.p||this.form.phone.value"><option>Choose...</option>{% for a in addrs %}<option data-a="{{ a.address }}" data-p="{{ a.phone }}">{{ a.label }} - {{ a.address }}</option>{% endfor %}</select>{% endif %}<label>Delivery address</label><input name="address" placeholder="House no., street, barangay" required>
+<label>Phone</label><input name="phone" value="{{ phone }}" placeholder="09xx xxx xxxx" required><label>Note (optional)</label><input name="note" placeholder="e.g. no onions">
+<button class="btn">Place Order · ₱{{ total }}</button></form>{% endif %}{% endblock %}

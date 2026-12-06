@@ -1,0 +1,2 @@
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="{{ ph }}">{% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}<button>Search</button></form>
+<div class="chips"><a class="chip {% if not cat %}on{% endif %}" href="?q={{ q }}">All</a>{% for c in cats %}<a class="chip {% if cat == c.pk|stringformat:'s' %}on{% endif %}" href="?cat={{ c.pk }}&q={{ q }}">{{ c.name }}</a>{% endfor %}</div>

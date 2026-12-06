@@ -1,0 +1,1 @@
+<a class="card" href="{% url 'item' i.pk %}"><div class="img">{% if i.image %}<img src="{{ i.image.url }}" alt="">{% else %}{{ i.emoji }}{% endif %}</div><b>{{ i.name }}</b><span class="price">₱{{ i.price }}</span><small>{{ i.restaurant.name }}</small></a>

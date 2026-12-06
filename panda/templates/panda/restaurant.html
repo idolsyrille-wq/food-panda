@@ -1,0 +1,4 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'home' %}">←</a><h1>{{ r.name }}</h1><form method="post" action="{% url 'fav_toggle' 'restaurant' r.pk %}">{% csrf_token %}<button class="heart">{% if fav %}❤️{% else %}🤍{% endif %}</button></form></div>
+<div class="img big">{% if r.image %}<img src="{{ r.image.url }}" alt="">{% else %}{{ r.emoji }}{% endif %}</div><p><b>⭐ {{ r.rating }}</b> · {{ r.minutes }} min · 📍 {{ r.location }}</p>
+<h3>Menu</h3><div class="grid">{% for i in items %}{% include 'panda/_card.html' %}{% endfor %}</div>{% endblock %}

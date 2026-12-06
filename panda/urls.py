@@ -1,0 +1,31 @@
+from django.urls import path
+from django.contrib.auth.views import LoginView, LogoutView
+from . import views as v
+urlpatterns = [
+    path('', v.home, name='home'),
+    path('browse/', v.browse, name='browse'),
+    path('restaurant/<int:pk>/', v.restaurant, name='restaurant'),
+    path('item/<int:pk>/', v.item, name='item'),
+    path('cart/', v.cart, name='cart'),
+    path('cart/add/<int:pk>/', v.cart_add, name='cart_add'),
+    path('cart/update/<int:pk>/<str:op>/', v.cart_update, name='cart_update'),
+    path('checkout/', v.checkout, name='checkout'),
+    path('orders/', v.orders, name='orders'),
+    path('orders/<int:pk>/cancel/', v.cancel, name='cancel'),
+    path('profile/', v.profile, name='profile'),
+    path('login/', LoginView.as_view(template_name='panda/login.html'), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
+    path('addresses/', v.addresses, name='addresses'),
+    path('addresses/<int:pk>/delete/', v.address_delete, name='address_delete'),
+    path('favorites/', v.favorites, name='favorites'),
+    path('fav/<str:kind>/<int:pk>/', v.fav_toggle, name='fav_toggle'),
+    path('vouchers/', v.vouchers, name='vouchers'),
+    path('voucher/apply/', v.voucher_apply, name='voucher_apply'),
+    path('voucher/remove/', v.voucher_remove, name='voucher_remove'),
+    path('profile/edit/', v.edit_profile, name='edit_profile'),
+    path('password/', v.password, name='password'),
+    path('help/', v.help, name='help'),
+    path('orders/<int:pk>/review/', v.review, name='review'),
+    path('account/delete/', v.delete_account, name='delete_account'),
+    path('signup/', v.signup, name='signup'),
+]

@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}<style>
+:root,html[data-theme="dark"],html[data-theme="light"]{--primary:#d70f64;--secondary:#b00b52;--accent:#fff;--header-color:#fff;--header-branding-color:#fff;--header-bg:#d70f64;--header-link-color:#fff;
+--breadcrumbs-bg:#b00b52;--breadcrumbs-fg:#fde8f0;--breadcrumbs-link-fg:#fff;--link-fg:#d70f64;--link-hover-color:#8f0a42;--link-selected-fg:#d70f64;
+--button-bg:#d70f64;--button-hover-bg:#b00b52;--default-button-bg:#d70f64;--default-button-hover-bg:#b00b52;--object-tools-bg:#d70f64;--object-tools-hover-bg:#b00b52;--selected-row:#fde8f0}
+#header{background:linear-gradient(90deg,#d70f64,#ff4d8d)}#site-name a{font-weight:800;font-size:22px;letter-spacing:.3px}
+.module h2,.module caption,.inline-group h2{background:#d70f64;color:#fff}
+.login #container{border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #d70f6433;border:0}.login #header{justify-content:center;padding:22px}
+.login .submit-row input,.login input[type=submit]{background:#d70f64;border-radius:12px;padding:12px 28px;font-size:15px;font-weight:700}
+.login input[type=text],.login input[type=password]{border-radius:10px;padding:10px}.backbtn{display:inline-block;margin-top:10px;padding:11px 26px;border:1px solid #d70f64;border-radius:12px;color:#d70f64;font-weight:700;text-decoration:none}
+.backbtn:hover{background:#fde8f0;color:#b00b52}
+</style>{% endblock %}

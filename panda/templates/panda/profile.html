@@ -1,0 +1,9 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="javascript:history.back()">←</a><h1>Profile</h1><span></span></div>
+<div class="avatar">{{ user.first_name|slice:":1"|upper }}</div><h2 class="center" style="margin:0">{{ user.first_name }}</h2><p class="center sub">{{ user.email }}</p>
+<div class="stats"><div><b>{{ n }}</b><small>Orders</small></div><div><b>{{ nf }}</b><small>Favorites</small></div><div><b>{{ nv }}</b><small>Vouchers</small></div></div>
+<div class="menu"><a href="{% url 'addresses' %}">📍 Saved Addresses <span>›</span></a><a href="{% url 'favorites' %}">❤️ Favorites <span>›</span></a>
+<a href="{% url 'vouchers' %}">🎟️ Vouchers <span>›</span></a><a href="{% url 'edit_profile' %}">✏️ Edit Profile <span>›</span></a>
+<a href="{% url 'password' %}">🔒 Change Password <span>›</span></a><a href="{% url 'help' %}">💬 Help & Support <span>›</span></a>
+<a href="{% url 'delete_account' %}" style="color:#dc2626">🗑️ Delete Account <span>›</span></a></div>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn">Log out</button></form>{% endblock %}

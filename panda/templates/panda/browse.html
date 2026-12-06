@@ -1,0 +1,4 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="javascript:history.back()">←</a><h1>All Food</h1><a href="{% url 'cart' %}">🛒</a></div>
+{% include 'panda/_search.html' with ph='Search food...' %}
+<div class="grid">{% for i in items %}{% include 'panda/_card.html' %}{% empty %}<p class="empty" style="grid-column:span 2">No food found.</p>{% endfor %}</div>{% endblock %}

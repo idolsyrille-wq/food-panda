@@ -1,0 +1,5 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'profile' %}">←</a><h1>Vouchers</h1><span></span></div>
+{% for v in vouchers %}<div class="box row"><div><b class="price">{{ v.code }}</b><br><small>₱{{ v.discount }} off · min spend ₱{{ v.min_spend }}</small></div>
+<form method="post" action="{% url 'voucher_apply' %}">{% csrf_token %}<input type="hidden" name="code" value="{{ v.code }}"><button class="btn sm" style="margin:0">Use</button></form></div>
+{% empty %}<p class="empty">No vouchers available.</p>{% endfor %}{% endblock %}

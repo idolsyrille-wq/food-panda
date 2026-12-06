@@ -1,0 +1,12 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="javascript:history.back()">←</a><h1>My Orders</h1><span></span></div>
+<div class="tabs"><a class="{% if tab == 'active' %}on{% endif %}" href="?tab=active">Active ({{ counts.active }})</a><a class="{% if tab == 'delivered' %}on{% endif %}" href="?tab=delivered">Delivered ({{ counts.delivered }})</a><a class="{% if tab == 'cancelled' %}on{% endif %}" href="?tab=cancelled">Cancelled ({{ counts.cancelled }})</a></div>
+{% for o in orders %}<div class="box"><div class="row"><b>Order #{{ o.id }}</b><span class="badge">{{ o.get_status_display }}</span></div>
+{% for l in o.lines.all %}<div class="row small"><span>{{ l.qty }}× {{ l.name }}</span><span>₱{{ l.price }}</span></div>{% endfor %}
+<div class="row" style="margin-top:8px"><small>📍 {{ o.address }}</small><b class="price">₱{{ o.total }}</b></div><small>{{ o.created|date:"M d, g:i A" }}</small>
+{% if o.discount %}<small>Voucher saved you ₱{{ o.discount }}</small>{% endif %}
+{% if o.status == 'delivered' %}{% if o.review %}<p>{% for n in '12345' %}{% if n|add:0 <= o.review.rating %}⭐{% endif %}{% endfor %} <small>{{ o.review.comment }}</small></p>
+{% else %}<form method="post" action="{% url 'review' o.pk %}"><b class="small">Rate your order</b><div class="stars">{% for n in '54321' %}<input type="radio" name="rating" value="{{ n }}" id="s{{ o.id }}{{ n }}" required><label for="s{{ o.id }}{{ n }}">★</label>{% endfor %}</div>
+<input name="comment" placeholder="Write a review (optional)">{% csrf_token %}<button class="btn sm">Submit Review</button></form>{% endif %}{% endif %}
+{% if o.status == 'preparing' %}<form method="post" action="{% url 'cancel' o.pk %}">{% csrf_token %}<button class="btn o">Cancel Order</button></form>{% endif %}</div>
+{% empty %}<p class="empty">No orders here yet.</p>{% endfor %}{% endblock %}

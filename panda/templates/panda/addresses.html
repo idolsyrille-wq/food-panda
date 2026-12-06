@@ -1,0 +1,7 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'profile' %}">←</a><h1>Saved Addresses</h1><span></span></div>
+{% for a in addrs %}<div class="box row"><div><b>{{ a.label }}</b><br><small>{{ a.address }}{% if a.phone %} · {{ a.phone }}{% endif %}</small></div>
+<form method="post" action="{% url 'address_delete' a.pk %}">{% csrf_token %}<button class="heart">🗑</button></form></div>{% empty %}<p class="empty">No saved addresses yet.</p>{% endfor %}
+<h3>Add new address</h3><form method="post">{% csrf_token %}<label>Label</label><input name="label" placeholder="Home, Work...">
+<label>Address</label><input name="address" placeholder="House no., street, barangay" required><label>Phone</label><input name="phone" placeholder="09xx xxx xxxx">
+<button class="btn">Save Address</button></form>{% endblock %}

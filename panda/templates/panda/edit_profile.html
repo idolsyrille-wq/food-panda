@@ -1,0 +1,5 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'profile' %}">←</a><h1>Edit Profile</h1><span></span></div>
+<form method="post">{% csrf_token %}<label>Full name</label><input name="name" value="{{ user.first_name }}" required>
+<label>Email</label><input value="{{ user.email }}" disabled><label>Phone</label><input name="phone" value="{{ p.phone }}" placeholder="09xx xxx xxxx">
+<button class="btn">Save Changes</button></form>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'panda/base.html' %}{% block nav %}{% endblock %}{% block body %}
+<div class="logo">🐼 Food Panda</div><h2 class="center">Welcome Back!</h2><p class="center sub">Login to order your food</p>
+{% if form.errors %}<div class="err">Wrong email or password.</div>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ request.GET.next }}">
+<label>Email</label><input type="email" name="username" placeholder="Enter your email" required>
+<label>Password</label><input type="password" name="password" placeholder="Enter your password" required>
+<button class="btn">Login</button></form>
+<p class="center">Don't have an account? <a class="link" href="{% url 'signup' %}">Sign up</a></p>
+<a class="btn o" href="{% url 'admin:index' %}">🔐 Admin Login</a>
+<div class="center" style="font-size:90px;margin-top:20px">🍕🛵</div>{% endblock %}

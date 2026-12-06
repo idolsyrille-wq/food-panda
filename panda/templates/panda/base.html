@@ -1,0 +1,9 @@
+{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Online Food Panda</title><link rel="stylesheet" href="{% static 'panda/style.css' %}"></head>
+<body><div class="phone">{% for m in messages %}<div class="{{ m.tags }}">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}
+{% block nav %}{% with n=request.resolver_match.url_name %}<nav>
+<a href="{% url 'home' %}" class="{% if n == 'home' or n == 'restaurant' %}on{% endif %}"><span>🏠</span>Home</a>
+<a href="{% url 'browse' %}" class="{% if n == 'browse' or n == 'item' %}on{% endif %}"><span>🍽️</span>Menu</a>
+<a href="{% url 'cart' %}" class="fab"><span>🛒{% if cart_count %}<i>{{ cart_count }}</i>{% endif %}</span>Cart</a>
+<a href="{% url 'orders' %}" class="{% if n == 'orders' %}on{% endif %}"><span>🧾</span>My Orders</a>
+<a href="{% url 'profile' %}" class="{% if n in 'profile addresses favorites vouchers edit_profile password help delete_account' %}on{% endif %}"><span>👤</span>Profile</a></nav>{% endwith %}{% endblock %}
+</div></body></html>

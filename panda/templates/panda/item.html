@@ -1,0 +1,7 @@
+{% extends 'panda/base.html' %}{% block nav %}{% endblock %}{% block body %}
+<div class="top"><a href="javascript:history.back()">←</a><h1>Item Details</h1><form method="post" action="{% url 'fav_toggle' 'item' i.pk %}">{% csrf_token %}<button class="heart">{% if fav %}❤️{% else %}🤍{% endif %}</button></form></div>
+<div class="img big">{% if i.image %}<img src="{{ i.image.url }}" alt="">{% else %}{{ i.emoji }}{% endif %}</div><h2 style="margin:12px 0 4px">{{ i.name }}</h2><div class="price" style="font-size:26px">₱{{ i.price }}</div>
+<p class="small">📍 <a class="link" href="{% url 'restaurant' i.restaurant.pk %}">{{ i.restaurant.name }}</a> · {{ i.restaurant.minutes }} min</p>
+<hr style="border:0;border-top:1px solid var(--b)"><h4>Description</h4><p>{{ i.description }}</p>
+<form method="post" action="{% url 'cart_add' i.pk %}">{% csrf_token %}<label>Quantity</label><input type="number" name="qty" value="1" min="1" max="20">
+<button class="btn">Add to Cart</button></form><a class="btn o" href="{% url 'cart' %}">View Cart</a>{% endblock %}

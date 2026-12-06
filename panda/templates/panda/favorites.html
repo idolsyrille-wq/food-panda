@@ -1,0 +1,5 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><a href="{% url 'profile' %}">←</a><h1>Favorites</h1><span></span></div>
+<h3>Food</h3><div class="grid">{% for i in items %}{% include 'panda/_card.html' %}{% empty %}<p class="small" style="grid-column:span 2">No favorite food yet. Tap 🤍 on any item.</p>{% endfor %}</div>
+<h3>Restaurants</h3>{% for r in rests %}<a class="rest" href="{% url 'restaurant' r.pk %}"><div class="img">{% if r.image %}<img src="{{ r.image.url }}" alt="">{% else %}{{ r.emoji }}{% endif %}</div>
+<div><b>{{ r.name }}</b><br><small>{{ r.category }} · {{ r.location }}</small></div></a>{% empty %}<p class="small">No favorite restaurants yet.</p>{% endfor %}{% endblock %}

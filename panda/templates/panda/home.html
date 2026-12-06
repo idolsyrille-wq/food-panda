@@ -1,0 +1,6 @@
+{% extends 'panda/base.html' %}{% block body %}
+<div class="top"><div><small>Deliver to</small><h1>📍 Davao City</h1></div><a href="{% url 'cart' %}">🛒</a></div>
+{% include 'panda/_search.html' with ph='Search restaurants or food...' %}
+{% for r in restaurants %}<a class="rest" href="{% url 'restaurant' r.pk %}"><div class="img">{% if r.image %}<img src="{{ r.image.url }}" alt="">{% else %}{{ r.emoji }}{% endif %}</div>
+<div><b>{{ r.name }}</b><br><small>{{ r.category }} · {{ r.location }}</small><br><span class="price">⭐ {{ r.rating }}</span> <small>· {{ r.minutes }} min · ₱49 delivery</small></div></a>
+{% empty %}<p class="empty">No restaurants found.</p>{% endfor %}{% endblock %}
